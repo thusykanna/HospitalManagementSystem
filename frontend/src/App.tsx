@@ -1,24 +1,39 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { useState } from 'react'
 import { Route, Routes } from 'react-router'
+import { RoleGuard } from './components/RoleGuard'
 import { RootLayout } from './components/RootLayout'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { WelcomePage } from './pages/WelcomePage'
 import { WorkspacePage } from './pages/WorkspacePage'
-import { workspaces } from './workspaces'
+import { loadPreviewRoles, workspaces, type Role } from './workspaces'
 
-export default function App() {
+interface AppProps {
+  loadRoles?: (signal: AbortSignal) => Promise<readonly Role[]>
+}
+
+export default function App({ loadRoles = loadPreviewRoles }: AppProps) {
+  // Keep the cache across navigation, but isolate separate app instances and tests.
+  const [client] = useState(() => new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  }))
+
   return (
-    <Routes>
-      <Route element={<RootLayout />}>
-        <Route index element={<WelcomePage />} />
-        {workspaces.map((workspace) => (
-          <Route
-            key={workspace.path}
-            path={workspace.path}
-            element={<WorkspacePage workspace={workspace} />}
-          />
-        ))}
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+    <QueryClientProvider client={client}>
+      <Routes>
+        <Route element={<RootLayout />}>
+          <Route index element={<WelcomePage />} />
+          {workspaces.map((workspace) => (
+            <Route
+              key={workspace.path}
+              element={<RoleGuard required={workspace.requiredRole} loadRoles={loadRoles} />}
+            >
+              <Route path={workspace.path} element={<WorkspacePage workspace={workspace} />} />
+            </Route>
+          ))}
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </QueryClientProvider>
   )
 }
