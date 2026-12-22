@@ -41,7 +41,7 @@ describe('Day 1 frontend scaffold', () => {
     expect(link).toHaveAttribute('href', path)
     await user.click(link)
 
-    expect(screen.getByRole('heading', { level: 1, name: `${label} workspace` })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: `${label} workspace` })).toBeInTheDocument()
     expect(link).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'QLess Hospital home' })).toBeInTheDocument()
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
@@ -68,7 +68,7 @@ describe('Day 1 frontend scaffold', () => {
     const navigation = within(screen.getByRole('navigation', { name: 'Main navigation' }))
     for (const label of ['Patient', 'Reception', 'Doctor', 'Hospital admin']) {
       await user.click(navigation.getByRole('link', { name: label }))
-      expect(screen.getByRole('heading', { level: 1, name: `${label} workspace` })).toBeInTheDocument()
+      expect(await screen.findByRole('heading', { level: 1, name: `${label} workspace` })).toBeInTheDocument()
     }
 
     expect(fetchMock).not.toHaveBeenCalled()

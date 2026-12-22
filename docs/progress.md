@@ -2,6 +2,24 @@
 
 ## Working agreement
 
+## frontend API and navigation
+
+Developer B implemented the frontend foundation on 2026-12-17 on
+`v02-b-typed-frontend-api-and`, based on `main` at `4359eef`.
+Developer A review, teach-back and merge are pending.
+
+- Day 1 baseline verified in Git. PR #1 merged V01-B (frontend), PR #2 merged
+  V01-A (requirements and proposed contracts), and PR #3 updated this log.
+  The original V01-A notes below describe the earlier working state.
+- Added a typed JSON client, error mapping, TanStack Query, loading and error
+  views and a role guard around the four local workspace placeholders.
+- Frontend checks passed. `npm run build` includes strict type checking,
+  `npm run lint` passed, and `npm test` passed all 18 tests. HTTP responses
+  were simulated. Live authentication and hospital membership remain future work.
+- [Day 2 study guide and review checklist](../frontend/docs/DAY_02_LEARNING.md)
+
+## Working agreement for the original V01-A entry
+
 *   Developer: A.
 *   Authorized scope: V01-A / Day 1 only.
 *   Current branch: `feature/dev-a`; no new branch is requested or authorized.
@@ -11,6 +29,10 @@
 *   Co-developer review and user authorization govern progression. Written future requirements are not permission to implement them.
 
 ## V01-A — Requirements v2 + contract ownership
+
+User workflow: implement one explicitly authorized day at a time, explain it,
+verify it, and obtain co-developer review. Do not implement Day 2 or later work
+without the user's next permission and the required merged prerequisites.
 
 Prepared: 2026-10-09. Status: **documentation prepared; validation and Developer B review pending**.
 

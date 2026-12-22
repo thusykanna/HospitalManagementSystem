@@ -1,7 +1,8 @@
-# QLess Hospital frontend — Day 1
+# QLess Hospital frontend
 
-Developer B's `V01-B` scaffold: a welcome page, four workspace placeholders,
-shared navigation, and an unknown-page fallback. All content is local.
+The Day 1 welcome page and four workspace placeholders now use the Day 2
+navigation and role guard. A local preview supplies all four roles. The app
+does not request a real session or load data from a hospital backend.
 
 ## Run locally
 
@@ -27,7 +28,7 @@ that dependency tree without updating the lockfile.
 | `npm run build` | Check TypeScript, then produce deployable assets in `dist/`. |
 | `npm run preview` | Serve an existing build locally for inspection. |
 | `npm run lint` | Run Oxlint; warnings and errors fail the check. |
-| `npm test` | Run the seven Vitest/Testing Library checks once. |
+| `npm test` | Run all Vitest and Testing Library checks once. |
 | `npm run test:watch` | Rerun tests as files change while learning. |
 
 Vite's current template supplies Oxlint for linting. The Day 1 requirement calls
@@ -44,15 +45,16 @@ for a lint command without specifying a particular linter.
 | `/admin` | Hospital admin workspace placeholder |
 | Any unmatched path | Page not found, with a return-home link |
 
-Workspace selection is navigation, not login or authorization. Hosting later
-needs SPA fallback to `index.html` for direct page visits. Vite already provides
-that behavior during local development.
+The guard controls which placeholder renders. Real authentication and server
+permission checks are still pending. Hosting later needs SPA fallback to
+`index.html` for direct page visits. Vite provides this during local development.
 
 ## Read next
 
 - [Day 1 learning guide](docs/DAY_01_LEARNING.md)
-- [Co-developer review notes and PR description](docs/DAY_01_REVIEW.md)
+- [Day 1 review notes](docs/DAY_01_REVIEW.md)
+- [Day 2 learning guide and review checklist](docs/DAY_02_LEARNING.md)
 - [Progress and review status](../docs/progress.md)
 
-The scaffold has no API client, authentication flow, backend changes, database
-migrations, CI workflow, deployment, or queue implementation.
+The typed JSON client is exercised with mocked HTTP responses in tests.
+Endpoint names and data formats in the shared contracts are still proposals.
