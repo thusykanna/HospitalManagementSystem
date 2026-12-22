@@ -111,3 +111,9 @@ Title: **V02-A — Spring Boot and local database**
 Adds the Java 25 / Spring Boot 4.1.3 Maven backend and local PostgreSQL 16 / Mailpit Compose services. The backend connects through a local profile, exposes Actuator health, tracks an initial Flyway migration, provides an injectable UTC Clock, and returns consistent MVC errors with safe unexpected-error responses.
 
 Validation: five passing tests cover startup and baseline migration against a fresh Testcontainers PostgreSQL database, plus 400/404/405/500 error responses. Local health and migration restart behavior were checked manually. The Day 2 merge prerequisites are now verified; detailed shared error-code agreement and teach-back remain unverified.
+
+## V03-A — Hospital access checks
+
+Added HospitalAccessService.requireRole and tested hospital isolation and membership removal. All 25 backend tests passed. Future staff endpoints must call this service and scope their queries to the returned hospital ID.
+
+Added opt-in local staff seeding. All 27 tests passed with Testcontainers, including repeat setup and protection against promoting a patient with a matching email. See docs/learning/day-03.md for local instructions.
