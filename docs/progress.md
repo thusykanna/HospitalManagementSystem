@@ -2,11 +2,13 @@
 
 ## Working agreement
 
+Current checkpoint (2026-12-22): Dev A's Day 2 PR #5 and Dev B's Day 2 PR #4 are merged into `main` at `5763522`. Branch `v03-a-identity-jwt-and-roles` includes that baseline. Day 3 is authorized; implementation has not started. Earlier status notes below are historical unless explicitly updated.
+
 ## frontend API and navigation
 
 Developer B implemented the frontend foundation on 2026-12-17 on
 `v02-b-typed-frontend-api-and`, based on `main` at `4359eef`.
-Developer A review, teach-back and merge are pending.
+Merged through PR #4. Teach-back completion has not been verified.
 
 - Day 1 baseline verified in Git. PR #1 merged V01-B (frontend), PR #2 merged
   V01-A (requirements and proposed contracts), and PR #3 updated this log.
@@ -21,11 +23,11 @@ Developer A review, teach-back and merge are pending.
 ## Working agreement for the original V01-A entry
 
 *   Developer: A.
-*   Authorized scope: V01-A / Day 1 only.
-*   Current branch: `feature/dev-a`; no new branch is requested or authorized.
+*   Current authorized scope: V02-A / Day 2 backend foundation, approved through the user's step-by-step setup and edits.
+*   Current branch: `v02-a-spring-boot-and-local` (verified locally on 2026-12-19).
 *   Sources: this repository and the three user-attached `DEV_A_30_DAILY_PROMPTS.md`, `DEV_B_30_DAILY_PROMPTS.md`, and `HOSPITAL_30_DAY_MASTER_PLAN.md` files.
 *   The user chose to omit `CLAUDE.md`; do not recreate it.
-*   Day 1 changes are documentation only. No feature implementation, dependency setup, database migration, or later-day task is authorized.
+*   Day 1 was documentation only. Day 2 implementation is recorded below; later-day business features remain outside this scope.
 *   Co-developer review and user authorization govern progression. Written future requirements are not permission to implement them.
 
 ## V01-A — Requirements v2 + contract ownership
@@ -44,7 +46,7 @@ Prepared: 2026-10-09. Status: **documentation prepared; validation and Developer
 | [Day 1 learning notes](learning/day-01.md): explanations and three walkthroughs | Prepared; teach-back pending |
 | This progress record and PR-description draft | Prepared |
 
-No claim is made that a backend/frontend exists or that application tests pass. API shapes, representation conventions, and detailed policies are proposals until reviewed. README and Developer B’s implementation areas are unchanged.
+At the Day 1 documentation checkpoint, no application implementation or passing application tests were claimed. API shapes, representation conventions, and detailed policies remain proposals until reviewed. Day 2 implementation and validation are recorded below.
 
 ### Validation record
 
@@ -59,7 +61,7 @@ Documentation checks will verify local links, embedded JSON examples, complete D
 - [ ] Five interactive questions are completed one at a time.
 - [ ] V01-A is reviewed and merged through the agreed workflow.
 
-Reviewer/date: pending. V01-B status: not verified. No PR, commit, push, or merge has been performed for this documentation task. No Day 2 work has started; it requires the preceding A/B merge gate and separate user permission.
+Reviewer/date: pending. V01-B status: not verified. No PR, commit, push, or merge was performed during the Day 1 documentation task. Day 2 was subsequently authorized by the user; the prerequisite A/B merge gate has not been independently verified in this session.
 
 ### Local PR-description draft
 
@@ -67,4 +69,45 @@ Title: **V01-A — Requirements v2 + contract ownership**
 
 The doctor-session MVP needs a shared business baseline before booking and queue work can integrate. This change documents hospital/role boundaries, separate online/walk-in capacity, permanent appointment numbers, physical check-in, and PRIORITY:3/APPOINTMENT:2 SWRR with walk-in fallback.
 
-It adds proposed API/DTO contracts, the booking/queue transaction boundary, an ADR explaining number versus queue order, and three learning/acceptance walkthroughs. Developer B review is pending. Per the user’s preferences, changes remain on `feature/dev-a` and `CLAUDE.md` is omitted. Validation is documentation-only; no application code or migrations are included.
+It adds proposed API/DTO contracts, the booking/queue transaction boundary, an ADR explaining number versus queue order, and three learning/acceptance walkthroughs. Developer B review is pending. At that checkpoint, changes remained on `feature/dev-a` and `CLAUDE.md` was omitted. Validation was documentation-only; no application code or migrations were included.
+
+## V02-A — Spring Boot and local database
+
+Recorded: 2026-12-19. Updated: 2026-12-22. Status: **implementation merged through PR #5; last recorded test run had five passing tests**. These supplemental progress notes are being reconciled on the Day 3 branch.
+
+| Deliverable | Evidence/status |
+| --- | --- |
+| Maven backend, Java 25, Spring Boot 4.1.3 | Compiles; application startup observed |
+| Actuator health | User supplied HTTP response with PostgreSQL `db` status UP |
+| Compose PostgreSQL 16 and Mailpit | User supplied healthy container status for both |
+| Local JDBC configuration | `local` profile connects to `qless` |
+| Flyway baseline | V1 recorded successfully; local restart skips reapplication |
+| UTC Clock bean | Registered in `TimeConfiguration`; application starts with it |
+| Common API errors | 400/404/405/415 mappings; safe unexpected-error response |
+| Testcontainers smoke test | Fresh `qless_test` database; V1 execution asserted |
+| Automated error tests | 400, 404, 405 and safe unexpected 500 verified |
+| Day 2 learning notes (`docs/learning/day-02.md`) | Previously prepared; file is missing from this checkout and needs recovery; interactive teach-back pending |
+
+### Validation record
+
+Assistant ran `./mvnw -o test` from `backend` on 2026-12-19 after the final handler edit: **5 tests, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS**. The suite comprises one PostgreSQL/Flyway smoke test and four MVC error-response tests.
+
+The baseline intentionally creates no business tables. Mailpit application delivery, business features, authentication errors and automated HTTP health checks are not covered. Mockito dynamic-agent warnings were observed; they did not fail the suite.
+
+### Review and handoff
+
+- [x] Day 1 baseline verified in Git as recorded by Developer B above.
+- [ ] Developer B reviews shared common code, Compose configuration and proposed error codes.
+- [ ] Complete five learning questions one at a time.
+- [ ] Review and stage intended files, excluding `.DS_Store` and generated `target` output.
+- [x] Day 2 implementation merged through PR #5; these supplemental notes are not yet committed.
+
+No commit, push, PR or merge was performed by the assistant in this session. Day 3 is not started.
+
+### Day 2 PR-description draft
+
+Title: **V02-A — Spring Boot and local database**
+
+Adds the Java 25 / Spring Boot 4.1.3 Maven backend and local PostgreSQL 16 / Mailpit Compose services. The backend connects through a local profile, exposes Actuator health, tracks an initial Flyway migration, provides an injectable UTC Clock, and returns consistent MVC errors with safe unexpected-error responses.
+
+Validation: five passing tests cover startup and baseline migration against a fresh Testcontainers PostgreSQL database, plus 400/404/405/500 error responses. Local health and migration restart behavior were checked manually. The Day 2 merge prerequisites are now verified; detailed shared error-code agreement and teach-back remain unverified.
