@@ -1,39 +1,55 @@
 import { Link, NavLink, Outlet } from 'react-router'
-import { workspaces } from '../workspaces'
+import type { Auth } from '../useSession'
+import type { Workspace } from '../workspaces'
+import { ErrorMessage, LoadingMessage } from './RequestFeedback'
 
-export function RootLayout() {
+export function RootLayout({ auth, allowed }: { auth: Auth, allowed: Workspace[] }) {
+  const memberships = auth.user?.hospitalMemberships ?? []
+
   return (
     <div className="flex min-h-svh flex-col">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
-        <div className="page-width flex flex-wrap items-center justify-between gap-x-8 gap-y-5 py-6">
+        <div className="page-width flex flex-wrap items-center justify-between gap-4 py-5">
           <Link className="brand" to="/" aria-label="QLess Hospital home">
             <span className="brand-mark" aria-hidden="true">Q</span>
             <span>QLess <span className="font-normal">Hospital</span></span>
           </Link>
-          <nav aria-label="Main navigation" className="flex flex-wrap gap-1">
-            {workspaces.map((workspace) => (
-              <NavLink
-                key={workspace.path}
-                to={workspace.path}
-                className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`}
-              >
-                {workspace.label}
-              </NavLink>
-            ))}
-          </nav>
+          {auth.user && (
+            <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-1">
+              {memberships.length > 1 && (
+                <label className="text-sm">Hospital
+                  <select className="ml-2 max-w-44 rounded border border-line p-2"
+                    value={auth.membership?.hospitalId}
+                    onChange={event => auth.setHospital(event.target.value)}>
+                    {memberships.map(({ hospitalId }) => (
+                      <option key={hospitalId} value={hospitalId}>{hospitalId}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {allowed.map(workspace => (
+                <NavLink key={workspace.path} to={workspace.path}
+                  className={({ isActive }) => isActive ? 'nav-link nav-link-active' : 'nav-link'}>
+                  {workspace.label}
+                </NavLink>
+              ))}
+            </nav>
+          )}
+          {(auth.user || auth.error) && (
+            <button className="return-link cursor-pointer" onClick={auth.signOut}>Sign out</button>
+          )}
         </div>
       </header>
-
-      {/* The selected page appears here; the header and footer stay shared. */}
-      <main id="main-content" tabIndex={-1} className="page-width flex-1 py-12 sm:py-16">
-        <Outlet />
+      <main id="main-content" tabIndex={-1} className="page-width flex-1 py-10 sm:py-14">
+        {auth.checking ? <LoadingMessage label="Checking access…" />
+          : auth.error ? <ErrorMessage error={auth.error} onRetry={auth.retry} />
+          : <Outlet />}
       </main>
-
       <footer className="site-footer">
-        <div className="page-width flex flex-wrap items-center justify-between gap-3 py-6 text-sm">
+        <div className="page-width flex flex-wrap justify-between gap-3 py-5 text-sm">
           <span className="font-semibold">QLess Hospital</span>
-          <span>Workspace preview · Under construction</span>
+          <span>Patient and staff portal</span>
         </div>
       </footer>
     </div>

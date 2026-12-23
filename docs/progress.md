@@ -1,8 +1,24 @@
 # QLess Hospital v2 — Progress and review
 
-## Working agreement
+## V03-B — Register/login screens
 
-Current checkpoint (2026-12-22): Dev A's Day 2 PR #5 and Dev B's Day 2 PR #4 are merged into `main` at `5763522`. Branch `v03-a-identity-jwt-and-roles` includes that baseline. Day 3 is authorized; implementation has not started. Earlier status notes below are historical unless explicitly updated.
+Developer B created `v03-b-register-login-screens` from `main` at `de830e0`
+after both Day 2 merges and Developer A's Day 3 merge in PR #6.
+Implementation is ready for co-developer review. Teach-back is pending.
+
+- Connected patient registration, sign-in, session restoration and role-based
+  navigation to the merged backend. Sign-out clears the tab and query cache.
+- Frontend build, lint and all 19 tests passed. A browser run against Spring
+  Boot and isolated PostgreSQL verified registration, login, reload, denial of
+  the doctor route to a patient, sign-out and the signed-out redirect.
+  Staff membership switching used simulated HTTP responses.
+- [Day 3 walkthrough, review checklist and PR draft](../frontend/docs/DAY_03_LEARNING.md)
+
+## Earlier working agreement
+
+At the 2026-12-22 checkpoint, Dev A's Day 2 PR #5 and Dev B's Day 2 PR #4
+had merged into `main` at `5763522`. Branch `v03-a-identity-jwt-and-roles`
+included that baseline. The entries below describe earlier checkpoints.
 
 ## frontend API and navigation
 

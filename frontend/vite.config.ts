@@ -4,4 +4,7 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    proxy: { '/api': process.env.QLESS_API_ORIGIN ?? 'http://127.0.0.1:8080' },
+  },
 })

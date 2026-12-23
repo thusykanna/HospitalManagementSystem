@@ -1,39 +1,53 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { RoleGuard } from './components/RoleGuard'
 import { RootLayout } from './components/RootLayout'
+import { AuthPage } from './pages/AuthPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { WelcomePage } from './pages/WelcomePage'
 import { WorkspacePage } from './pages/WorkspacePage'
-import { loadPreviewRoles, workspaces, type Role } from './workspaces'
+import { useSession } from './useSession'
+import { workspaces } from './workspaces'
 
-interface AppProps {
-  loadRoles?: (signal: AbortSignal) => Promise<readonly Role[]>
-}
-
-export default function App({ loadRoles = loadPreviewRoles }: AppProps) {
-  // Keep the cache across navigation, but isolate separate app instances and tests.
+export default function App() {
   const [client] = useState(() => new QueryClient({
     defaultOptions: { queries: { retry: false } },
   }))
+  return <QueryClientProvider client={client}><AppRoutes /></QueryClientProvider>
+}
+
+function AppRoutes() {
+  const auth = useSession()
+  const location = useLocation()
+  const allowed = workspaces.filter(({ requiredRole }) => requiredRole === 'PATIENT'
+    ? auth.user?.roles.includes('PATIENT')
+    : auth.membership?.roles.includes(requiredRole))
+  // Only redirect to a known, permitted route after signing in.
+  const intended = allowed.find(item => item.path === location.state?.from)
+  const destination = intended?.path ?? allowed[0]?.path ?? '/'
 
   return (
-    <QueryClientProvider client={client}>
-      <Routes>
-        <Route element={<RootLayout />}>
-          <Route index element={<WelcomePage />} />
-          {workspaces.map((workspace) => (
-            <Route
-              key={workspace.path}
-              element={<RoleGuard required={workspace.requiredRole} loadRoles={loadRoles} />}
-            >
-              <Route path={workspace.path} element={<WorkspacePage workspace={workspace} />} />
-            </Route>
-          ))}
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
-    </QueryClientProvider>
+    <Routes>
+      <Route element={<RootLayout auth={auth} allowed={allowed} />}>
+        <Route index element={auth.user
+          ? <WelcomePage allowed={allowed} />
+          : <Navigate to="/login" replace />} />
+        <Route path="/login" element={auth.user
+          ? <Navigate to={destination} replace />
+          : <AuthPage key="login" mode="login" signIn={auth.signIn} />} />
+        <Route path="/register" element={auth.user
+          ? <Navigate to={destination} replace />
+          : <AuthPage key="register" mode="register" signIn={auth.signIn} />} />
+        {workspaces.map(workspace => (
+          <Route key={workspace.path} element={
+            <RoleGuard signedIn={!!auth.user} allowed={allowed.includes(workspace)} />
+          }>
+            <Route path={workspace.path} element={<WorkspacePage workspace={workspace} />} />
+          </Route>
+        ))}
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
