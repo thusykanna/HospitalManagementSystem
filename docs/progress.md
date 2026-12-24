@@ -1,5 +1,14 @@
 # QLess Hospital v2 — Progress and review
 
+## V04-A — Hospital, department, doctor catalog
+
+2026-12-24. Branch `v04-a-hospital-department-doctor-catalog` starts at `b1a8b59` after Day 3 PRs #6 and #7 merged. Local implementation complete. PR, teammate review and teach-back pending.
+
+- Flyway V4 adds hospitals, departments, doctors and assignments. Recheck the migration number against main before merge.
+- Public GET routes follow the Day 4 contract. The optional `departmentId` filter is restricted to the requested hospital. Staff memberships remain separate.
+- See [Day 4 walkthrough](learning/day-04.md) for the opt-in two-hospital seed and API examples.
+- Backend `./mvnw test` passed all 32 tests against the test suite's PostgreSQL 16 setup, including five catalog tests. No failures, errors or skips.
+
 ## V03-B — Register/login screens
 
 Developer B created `v03-b-register-login-screens` from `main` at `de830e0`

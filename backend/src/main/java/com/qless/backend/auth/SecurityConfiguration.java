@@ -35,6 +35,11 @@ public class SecurityConfiguration {
                                 "/api/auth/register",
                                 "/api/auth/login")
                         .permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/public/hospitals",
+                                "/api/public/hospitals/{hospitalId}/departments",
+                                "/api/public/hospitals/{hospitalId}/doctors")
+                        .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/me")
                         .authenticated()
                         .anyRequest()
