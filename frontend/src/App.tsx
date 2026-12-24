@@ -4,6 +4,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { RoleGuard } from './components/RoleGuard'
 import { RootLayout } from './components/RootLayout'
 import { AuthPage } from './pages/AuthPage'
+import { DiscoveryPage } from './pages/DiscoveryPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { WelcomePage } from './pages/WelcomePage'
 import { WorkspacePage } from './pages/WorkspacePage'
@@ -39,11 +40,17 @@ function AppRoutes() {
         <Route path="/register" element={auth.user
           ? <Navigate to={destination} replace />
           : <AuthPage key="register" mode="register" signIn={auth.signIn} />} />
+        <Route path="/hospitals" element={<DiscoveryPage />} />
+        <Route path="/hospitals/:hospitalId" element={<DiscoveryPage />} />
+        <Route path="/hospitals/:hospitalId/departments/:departmentId" element={<DiscoveryPage />} />
+        <Route path="/hospitals/:hospitalId/departments/:departmentId/doctors/:doctorId" element={<DiscoveryPage />} />
         {workspaces.map(workspace => (
           <Route key={workspace.path} element={
             <RoleGuard signedIn={!!auth.user} allowed={allowed.includes(workspace)} />
           }>
-            <Route path={workspace.path} element={<WorkspacePage workspace={workspace} />} />
+            <Route path={workspace.path} element={workspace.requiredRole === 'PATIENT'
+              ? <DiscoveryPage />
+              : <WorkspacePage workspace={workspace} />} />
           </Route>
         ))}
         <Route path="*" element={<NotFoundPage />} />

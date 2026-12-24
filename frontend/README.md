@@ -1,8 +1,8 @@
 # QLess Hospital frontend
 
+Visitors can browse hospitals, departments and doctors through **Find a doctor**.
 Patients can register and sign in. Staff sign in with existing accounts.
-The Day 3 API supplies the roles and hospital memberships that determine
-which of the four workspace placeholders appear.
+Roles and hospital memberships determine which workspaces appear.
 
 ## Run locally
 
@@ -15,6 +15,10 @@ docker compose up -d --wait postgres
 export JWT_SECRET_BASE64="$(openssl rand -base64 32)"
 mvn -f backend/pom.xml spring-boot:run -Dspring-boot.run.profiles=local
 ```
+
+To populate an empty local catalog with demo data, prefix the Maven command
+above with `QLESS_SEED_CATALOG=true` on the first run. The rows persist.
+See [Developer A's seed instructions](../docs/learning/day-04.md).
 
 Keep the generated secret in the backend terminal only. Generating a new
 one invalidates earlier tokens. In a second terminal at the repository root, run
@@ -51,13 +55,17 @@ for a lint command without specifying a particular linter.
 | `/` | Your workspaces, or a redirect to sign-in |
 | `/register` | Create a patient account |
 | `/login` | Patient and staff sign-in |
-| `/patient` | Patient workspace placeholder |
+| `/patient` | Signed-in patient entry to the directory |
+| `/hospitals` | Public hospital search |
+| `/hospitals/:hospitalId` | Departments in the selected hospital |
+| `/hospitals/:hospitalId/departments/:departmentId` | Doctors in the selected department |
+| `/hospitals/:hospitalId/departments/:departmentId/doctors/:doctorId` | Doctor profile for this assignment |
 | `/reception` | Reception workspace placeholder |
 | `/doctor` | Doctor workspace placeholder |
 | `/admin` | Hospital admin workspace placeholder |
 | Any unmatched path | Page not found, with a return-home link |
 
-The guard controls which placeholder renders. The backend must authorize
+The guard controls access to role-specific workspaces. The backend must authorize
 each protected request. Production hosting needs to forward `/api` to Spring
 Boot and serve `index.html` for direct visits to frontend routes.
 
@@ -67,4 +75,5 @@ Boot and serve `index.html` for direct visits to frontend routes.
 - [Day 1 review notes](docs/DAY_01_REVIEW.md)
 - [Day 2 learning guide and review checklist](docs/DAY_02_LEARNING.md)
 - [Day 3 authentication walkthrough and review checklist](docs/DAY_03_LEARNING.md)
+- [Day 4 patient discovery walkthrough and review checklist](docs/DAY_04_LEARNING.md)
 - [Progress and review status](../docs/progress.md)
