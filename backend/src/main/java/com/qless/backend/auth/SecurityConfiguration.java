@@ -38,7 +38,8 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.GET,
                                 "/api/public/hospitals",
                                 "/api/public/hospitals/{hospitalId}/departments",
-                                "/api/public/hospitals/{hospitalId}/doctors")
+                                "/api/public/hospitals/{hospitalId}/doctors",
+                                "/api/public/hospitals/{hospitalId}/doctors/{doctorId}/sessions")
                         .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/me")
                         .authenticated()

@@ -23,7 +23,8 @@ public class LocalCatalogSeed implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        new ResourceDatabasePopulator(new ClassPathResource("db/demo/catalog.sql"))
+        new ResourceDatabasePopulator(new ClassPathResource("db/demo/catalog.sql"),
+                new ClassPathResource("db/demo/session.sql"))
                 .execute(dataSource);
     }
 }
