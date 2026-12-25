@@ -1,5 +1,22 @@
 # QLess Hospital v2 — Progress and review
 
+## V05-B — CI and early infra proof of life
+
+Developer B branched `v05-b-ci-and-early-infra` from `main` at `a04c21c`
+after Day 04 PRs #8 and #9 merged. Co-developer review, teach-back and the
+first GitHub-hosted check are pending.
+
+- Added [frontend CI](../.github/workflows/frontend.yml), a local HTTP smoke
+  test, environment file rules and an [infrastructure plan](../infra/README.md).
+  Used the local demo option. No AWS provisioning or public HTTPS deployment.
+- Workflow syntax passed actionlint. Clean installs on macOS and in a
+  disposable Linux Node 24 container passed lint, all 27 tests, the TypeScript
+  and Vite build, and smoke checks for both routes and their entry assets.
+  Removing JS and CSS separately in a temporary copy caused the expected failures.
+- Dependency review remains open. npm audit reported one critical finding
+  for Vite and three high findings across React Router, parse5 and undici.
+  The runtime-only audit flagged React Router. No package versions changed.
+- [Day 05 study guide and PR draft](../frontend/docs/DAY_05_LEARNING.md)
 ## V05-A — Doctor session model and capacities
 
 2026-12-25. Branch `v05-a-doctor-session-model-and` starts at `a04c21c` after PRs #8 and #9. Local implementation complete. PR, teammate review and teach-back pending.
