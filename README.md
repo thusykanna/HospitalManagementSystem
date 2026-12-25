@@ -111,9 +111,15 @@ npm ci
 npm run lint
 npm test
 npm run build
+npm run smoke
 ```
 
 The frontend uses Oxlint, Vitest, and React Testing Library. The build runs strict TypeScript checks before Vite bundles the app.
+
+[Frontend CI](.github/workflows/frontend.yml) runs these checks on pull requests
+targeting `main` and pushes to `main`. The smoke test serves the build on a
+temporary local port and verifies the HTML, JavaScript and CSS. See the
+[infrastructure guide](infra/README.md) for configuration and deployment planning.
 
 Backend integration tests use Testcontainers to start a separate PostgreSQL 16 database. Keep Docker running.
 
@@ -134,6 +140,7 @@ Follow the **General Medicine** example through the code to see where each part 
 ### Further reading
 
 - [Frontend walkthrough](frontend/docs/DAY_04_LEARNING.md) explains directory navigation, search, and error handling.
+- [Day 05 learning guide](frontend/docs/DAY_05_LEARNING.md) explains how to reproduce the frontend job and diagnose a broken build.
 - [Backend walkthrough](docs/learning/day-04.md) shows how to query the demo hospitals and filter doctors by department.
 - [Shared contracts](docs/CONTRACTS.md) describe proposed API shapes and module boundaries for upcoming features.
 - [Project progress](docs/progress.md) tracks implementation, verification, and team review.

@@ -1,0 +1,4 @@
+# Keep local environment files out of Git at every level.
+.env
+.env.*
+!.env.example

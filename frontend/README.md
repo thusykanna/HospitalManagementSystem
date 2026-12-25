@@ -40,6 +40,7 @@ port, run e.g. `QLESS_API_ORIGIN=http://127.0.0.1:18073 npm run dev`.
 | `npm run dev` | Start Vite's development server with live updates. |
 | `npm run typecheck` | Check TypeScript application, test, and config files. |
 | `npm run build` | Check TypeScript, then produce deployable assets in `dist/`. |
+| `npm run smoke` | After building, verify the HTML routes and assets over local HTTP. |
 | `npm run preview` | Serve an existing build locally for inspection. |
 | `npm run lint` | Run Oxlint with warnings and errors treated as failures. |
 | `npm test` | Run all Vitest and Testing Library checks once. |
@@ -76,4 +77,5 @@ Boot and serve `index.html` for direct visits to frontend routes.
 - [Day 2 learning guide and review checklist](docs/DAY_02_LEARNING.md)
 - [Day 3 authentication walkthrough and review checklist](docs/DAY_03_LEARNING.md)
 - [Day 4 patient discovery walkthrough and review checklist](docs/DAY_04_LEARNING.md)
+- [Day 5 frontend CI walkthrough and review checklist](docs/DAY_05_LEARNING.md)
 - [Progress and review status](../docs/progress.md)
