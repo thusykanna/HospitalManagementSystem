@@ -1,0 +1,65 @@
+.directory { overflow-wrap: anywhere; outline: none; }
+.directory-intro, .doctor-profile {
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 20px;
+  background: #e1f1f2;
+}
+.directory-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+}
+.directory-intro img { width: 100%; }
+.directory-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-inline: 16px;
+  background: white;
+  color: var(--color-accent);
+  border: 1px solid #86a4ae;
+  border-radius: 10px;
+}
+.directory-search:focus-within { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.directory-search input { min-width: 0; width: 100%; padding-block: 14px; color: var(--color-ink); outline: none; }
+.directory-search input::placeholder { color: var(--color-muted); }
+.directory-trail { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 24px; }
+.directory-trail a { color: var(--color-accent); font-weight: 600; }
+.directory-trail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.directory-trail a::before { content: '‹'; margin-right: 8px; }
+.directory-card, .directory-empty {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+.directory-empty { flex-wrap: wrap; }
+.directory-card { height: 100%; }
+.directory-card:hover, .directory-card:focus-visible { border-color: var(--color-accent); }
+.directory-card > :last-child { margin-left: auto; }
+.directory-sign {
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: #e1f1f2;
+  color: var(--color-accent);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+}
+.directory-card:hover .directory-sign { background: var(--color-accent); color: white; }
+.directory-empty button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+.doctor-profile dl { border-block: 1px solid #acccd2; padding-block: 24px; }
+.doctor-profile dt { color: var(--color-muted); font-size: 14px; }
+.doctor-profile dd { font-size: 18px; margin-top: 4px; font-weight: 600; }
+@media (max-width: 767px) {
+  .directory-intro { display: block; }
+  .directory-intro img { display: none; }
+  .directory-card { gap: 12px; padding: 18px 14px; }
+  .directory-sign { width: 44px; height: 44px; }
+}

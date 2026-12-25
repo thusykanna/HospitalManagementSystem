@@ -8,7 +8,7 @@ export interface Workspace {
 }
 
 export const workspaces = [
-  { path: '/patient', requiredRole: 'PATIENT', label: 'Patient', description: 'Your space for hospital visits.' },
+  { path: '/patient', requiredRole: 'PATIENT', label: 'Patient', description: 'Find a doctor by hospital and department.' },
   { path: '/reception', requiredRole: 'RECEPTIONIST', label: 'Reception', description: 'A workspace for the reception team.' },
   { path: '/doctor', requiredRole: 'DOCTOR', label: 'Doctor', description: 'A workspace for doctors.' },
   { path: '/admin', requiredRole: 'HOSPITAL_ADMIN', label: 'Hospital admin', description: 'A workspace for hospital administration.' },

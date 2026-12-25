@@ -1,10 +1,11 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router'
 import type { Auth } from '../useSession'
 import type { Workspace } from '../workspaces'
 import { ErrorMessage, LoadingMessage } from './RequestFeedback'
 
 export function RootLayout({ auth, allowed }: { auth: Auth, allowed: Workspace[] }) {
   const memberships = auth.user?.hospitalMemberships ?? []
+  const navigate = useNavigate()
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -15,6 +16,12 @@ export function RootLayout({ auth, allowed }: { auth: Auth, allowed: Workspace[]
             <span className="brand-mark" aria-hidden="true">Q</span>
             <span>QLess <span className="font-normal">Hospital</span></span>
           </Link>
+          {!auth.user && !auth.checking && !auth.error && (
+            <nav aria-label="Main navigation" className="flex items-center gap-2">
+              <NavLink className="nav-link" to="/hospitals">Find a doctor</NavLink>
+              <NavLink className="nav-link" to="/login">Sign in</NavLink>
+            </nav>
+          )}
           {auth.user && (
             <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-1">
               {memberships.length > 1 && (
@@ -37,7 +44,10 @@ export function RootLayout({ auth, allowed }: { auth: Auth, allowed: Workspace[]
             </nav>
           )}
           {(auth.user || auth.error) && (
-            <button className="return-link cursor-pointer" onClick={auth.signOut}>Sign out</button>
+            <button className="return-link cursor-pointer" onClick={() => {
+              auth.signOut()
+              navigate('/login', { replace: true })
+            }}>Sign out</button>
           )}
         </div>
       </header>

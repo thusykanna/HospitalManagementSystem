@@ -1,5 +1,21 @@
 # QLess Hospital v2 — Progress and review
 
+## V04-B — Patient discovery pages
+
+Developer B created `v04-b-patient-discovery-pages` from `main` at `aaddf3b`
+after both Day 3 merges and Developer A's catalog merge in PR #8.
+The earlier PR status below reflects the time Developer A wrote it.
+
+- Connected the signed-in patient workspace and public `/hospitals` directory
+  to the existing catalog endpoints. Added searchable lists, profile links,
+  responsive navigation, empty states and failure recovery.
+- All 27 frontend tests passed, including eight discovery tests. TypeScript,
+  production build and lint passed. Browser checks used Spring Boot with
+  disposable PostgreSQL 14 and the demo catalog. Verified search, selection,
+  profile reload and return navigation at desktop and mobile widths across the flow.
+- Co-developer review and teach-back are pending.
+  [Day 04 walkthrough and PR draft](../frontend/docs/DAY_04_LEARNING.md)
+
 ## V04-A — Hospital, department, doctor catalog
 
 2026-12-24. Branch `v04-a-hospital-department-doctor-catalog` starts at `b1a8b59` after Day 3 PRs #6 and #7 merged. Local implementation complete. PR, teammate review and teach-back pending.
