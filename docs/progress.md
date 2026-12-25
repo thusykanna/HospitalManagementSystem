@@ -1,5 +1,14 @@
 # QLess Hospital v2 — Progress and review
 
+## V05-A — Doctor session model and capacities
+
+2026-12-25. Branch `v05-a-doctor-session-model-and` starts at `a04c21c` after PRs #8 and #9. Local implementation complete. PR, teammate review and teach-back pending.
+
+- V5 adds doctor sessions with scoped assignments, capacity limits, fee, check-in window and cross-hospital overlap protection. Verify migration numbering before merge.
+- Public GET availability filters by hospital, doctor and local date. Only OPEN sessions appear. Remaining counts are snapshots.
+- [Day 5 walkthrough](learning/day-05.md) covers the opt-in demo and proposed allocation, closure and check-in rules.
+- Backend `./mvnw test` passed 50 tests including 18 new session cases on PostgreSQL 16. No failures, errors or skips.
+
 ## V04-B — Patient discovery pages
 
 Developer B created `v04-b-patient-discovery-pages` from `main` at `aaddf3b`
