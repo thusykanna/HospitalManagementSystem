@@ -27,7 +27,8 @@ public class SecurityConfiguration {
                 .csrf(csrf -> csrf
                         .ignoringRequestMatchers(
                                 "/api/auth/register",
-                                "/api/auth/login"))
+                                "/api/auth/login",
+                                "/api/admin/hospitals/**"))
 
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(
@@ -41,6 +42,7 @@ public class SecurityConfiguration {
                                 "/api/public/hospitals/{hospitalId}/doctors",
                                 "/api/public/hospitals/{hospitalId}/doctors/{doctorId}/sessions")
                         .permitAll()
+                        .requestMatchers("/api/admin/hospitals/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/auth/me")
                         .authenticated()
                         .anyRequest()

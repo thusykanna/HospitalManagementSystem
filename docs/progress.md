@@ -16,6 +16,13 @@ superseded by the [successful frontend run](https://github.com/thusykanna/Hospit
   in disposable databases. No persistent application database was migrated.
 - Co-developer review and teach-back are pending.
   [Day 06 B walkthrough and PR draft](learning/day-06-b.md)
+## V06-A — Hospital admin configuration APIs
+
+2026-12-27. Branch `v06-a-hospital-admin-configuration-apis` starts at `5849af3` after Day 5 PRs #10 and #11. Local implementation complete. PR, teammate review and teach-back pending.
+
+- Added hospital-scoped department, doctor assignment and session CRUD with live HOSPITAL_ADMIN checks. Session closure preserves counters. V4 and V5 constraints are reused without a new migration.
+- Backend `./mvnw test` passed 58 tests, including eight new admin integration tests with signed tokens and PostgreSQL 16. No failures, errors or skips.
+- See [Day 6 API walkthrough](learning/day-06.md) for request examples, assignment identity and closure rules to review.
 
 ## V05-B — CI and early infra proof of life
 
