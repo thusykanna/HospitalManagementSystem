@@ -1,5 +1,22 @@
 # QLess Hospital v2 — Progress and review
 
+## V06-B — Queue schema and token state machine
+
+Branch `v06-b-queue-schema-and-token` started from `main` at `5849af3`
+after Day 05 PRs #10 and #11 merged. The earlier pending CI note was
+superseded by the [successful frontend run](https://github.com/thusykanna/HospitalManagementSystem/actions/runs/51827147978).
+
+- Proposed Flyway V6 adds `doctor_queue_state`, `queue_tokens` and
+  `token_events`. Coordinate the version with Developer A before merge.
+- Added internal transitions, session locking, a single-active-token index
+  and transactional history. HTTP 409 was tested through a test-only MVC
+  controller. Production queue endpoints and allocation remain future work.
+- Clean Maven build on Java 25 with Testcontainers PostgreSQL 16 passed
+  all 68 tests, including 18 new queue tests. Flyway applied V1 through V6
+  in disposable databases. No persistent application database was migrated.
+- Co-developer review and teach-back are pending.
+  [Day 06 B walkthrough and PR draft](learning/day-06-b.md)
+
 ## V05-B — CI and early infra proof of life
 
 Developer B branched `v05-b-ci-and-early-infra` from `main` at `a04c21c`
