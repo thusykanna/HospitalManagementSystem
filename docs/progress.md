@@ -1,5 +1,13 @@
 # QLess Hospital v2 — Progress and review
 
+## V07-A — Appointment schema and cross-module ports
+
+2026-12-28. Branch `v07-a-appointment-schema-and-cross` starts at `f11dbf9` after PRs #12 and #13. Local implementation complete. PR, review and teach-back pending.
+
+- V7 adds patient-scoped booking keys, permanent session numbers, fee snapshots, booking and payment states, and online allocation accounting. Verify migration numbering before merge.
+- Added AppointmentCheckInPort and WalkInAdmissionPort under booking.api. See [Day 7 handoff](learning/day-07.md) for transaction ordering and the Day 8 insert contract.
+- Backend `./mvnw -o test` passed 91 tests with 0 failures, errors or skips. The 15 new cases cover PostgreSQL constraints, allocation changes and port contracts. HTTP booking, race tests and queue integration remain scheduled for later days.
+
 ## V06-B — Queue schema and token state machine
 
 Branch `v06-b-queue-schema-and-token` started from `main` at `5849af3`
