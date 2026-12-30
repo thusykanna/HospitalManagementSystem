@@ -1,5 +1,23 @@
 # QLess Hospital v2 — Progress and review
 
+## V07-B — Queue admission design and token allocator
+
+Developer B branched `v07-b-queue-admission-design-and` from `main` at
+`e1454a2`. PRs #12 and #13 merged Day 06. PR #14 merged the Day 07 A
+interfaces after the earlier handoff note below.
+
+- Added a session-local counter, UUID token IDs, display codes starting at
+  `Q-1`, internal request and response records, and replay by source and
+  arrival ID. V8 backfills existing queue numbers without changing V6 or V7.
+- Verified both booking ports using mocks. Real admission services, HTTP
+  endpoints and end-to-end booking rollback remain on their later days.
+- A clean Java 25 build passed all 102 backend tests on disposable PostgreSQL
+  16 databases, including 10 allocator tests and one V7-to-V8 upgrade test.
+  Four simultaneous arrivals received distinct codes. Four concurrent retries
+  of one arrival produced one token and one event.
+- V8 and the display code format need co-developer review before merge.
+  [Day 07 B walkthrough, review checklist and PR draft](learning/day-07-b.md)
+
 ## V07-A — Appointment schema and cross-module ports
 
 2026-12-28. Branch `v07-a-appointment-schema-and-cross` starts at `f11dbf9` after PRs #12 and #13. Local implementation complete. PR, review and teach-back pending.

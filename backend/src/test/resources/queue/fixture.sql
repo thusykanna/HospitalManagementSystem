@@ -10,8 +10,10 @@ INSERT INTO hospital_memberships (user_id, hospital_id, role, doctor_id) VALUES
 
 INSERT INTO doctor_queue_state (session_id) VALUES ('00000000-0000-4000-8000-000000000021');
 
-INSERT INTO queue_tokens (id, session_id, source, lane, changed_by, changed_at) VALUES
+INSERT INTO queue_tokens (id, session_id, arrival_id, appointment_number, source, lane, changed_by, changed_at) VALUES
     ('20000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000021',
+     '30000000-0000-4000-8000-000000000001', 12,
      'ONLINE', 'APPOINTMENT', '10000000-0000-4000-8000-000000000001', '2026-01-01 09:00:00+00'),
     ('20000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000021',
+     '30000000-0000-4000-8000-000000000002', NULL,
      'WALK_IN', 'WALK_IN', '10000000-0000-4000-8000-000000000001', '2026-01-01 09:01:00+00');
